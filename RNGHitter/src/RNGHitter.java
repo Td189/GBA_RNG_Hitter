@@ -19,9 +19,6 @@ public class RNGHitter {
         int calibrationOffset = 0;
 
         while (keepRunning) {
-            //int calibrate = 0;
-            // long frameDelay = Math.round(targetFrame * FRAME_TIME_MS);
-
             int adjustedFrame = targetFrame + calibrationOffset;
             long frameDelay = Math.round(adjustedFrame * FRAME_TIME_MS);
 
@@ -51,24 +48,6 @@ public class RNGHitter {
             ans = scanner.nextInt();
             
             if (ans == 1) {
-                /*
-                 * calibrate = Math.abs(hitFrame - targetFrame);
-                 * 
-                 * if (hitFrame > targetFrame) {
-                 * System.out.println("You hit late.");
-                 * targetFrame -= calibrate;
-                 * } else if (hitFrame < targetFrame) {
-                 * System.out.println("You hit early.");
-                 * targetFrame += calibrate;
-                 * }
-                 * 
-                 * if (targetFrame < 0) {
-                 * targetFrame = 0;
-                 * }
-                 * 
-                 * System.out.println("New target frame: " + targetFrame);
-                 * System.out.println("Calibration adjustment: " + calibrate + " frames");
-                 */
 
                 int difference = hitFrame - targetFrame;
 
@@ -100,7 +79,6 @@ public class RNGHitter {
 
     public static void main(String[] args) throws AWTException, InterruptedException {
         Robot robot = new Robot();
-        // int targetFrame = 0;
         int resetDelay = 0;
 
         try (Scanner scanner = new Scanner(System.in)) {
